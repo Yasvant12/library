@@ -1,0 +1,34 @@
+{
+  "name": "airlock-web-Client",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@lottiefiles/lottie-player": "^2.0.4",
+    "@vuelidate/core": "^2.0.3",
+    "@vuelidate/validators": "^2.0.4",
+    "axios": "^1.7.4",
+    "moment": "^2.30.1",
+    "pinia": "^2.2.2",
+    "primeicons": "^7.0.0",
+    "primevue": "^3.52.0",
+    "vee-validate": "^4.13.2",
+    "vue": "^3.4.35",
+    "vue-router": "^4.4.3",
+    "vue-spinner": "^1.0.4",
+    "vue3-lottie": "^3.3.0",
+    "vuex": "^4.0.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.1.2",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.41",
+    "tailwindcss": "^3.4.9",
+    "vite": "^5.4.0"
+  }
+}

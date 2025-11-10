@@ -1,0 +1,45 @@
+version: '3.7'
+
+services:
+  openldap:
+    image: bitnami/openldap:latest
+    container_name: openldap
+    environment:
+      LDAP_ADMIN_USERNAME: "admin"
+      LDAP_ADMIN_PASSWORD: "admin"
+      LDAP_USERS: "user"
+      LDAP_PASSWORDS: "user"
+      LDAP_ROOT: "dc=airlock,dc=org"
+      LDAP_ADMIN_DN: "cn=admin,dc=airlock,dc=org"
+    ports:
+      - "1389:1389"
+    volumes:
+      - /home/vismaya/qphi/ldap/data:/bitnami/openldap
+
+  postgres:
+    image: postgres:latest
+    container_name: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: lingeswaran
+      POSTGRES_PASSWORD: LinGesWaRaN
+      POSTGRES_DB: postgres
+    volumes:
+      - /home/vismaya/qphi/postgres/data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  pgbouncer:
+    image: edoburu/pgbouncer
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: lingeswaran
+      DB_PASSWORD: LinGesWaRaN
+      POOL_MODE: transaction
+      MAX_CLIENT_CONN: 500
+      DEFAULT_POOL_SIZE: 20
+    ports:
+      - "6432:6432"
+    depends_on:
+      - postgres
